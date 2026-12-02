@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRIMORIO GUI — Plataforma Liquid Glass | NENGEBIT:TELECOM</title>
+    <meta name="description" content="GRIMORIO GUI por NENGEBIT:TELECOM: plataforma conceptual para automatización, auditoría y gestión inteligente de configuraciones de red.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Crect width='32' height='32' rx='8' fill='%23060913'/%3E%3Crect x='4' y='5' width='24' height='22' rx='5' stroke='%2338bdf8' stroke-width='1.8'/%3E%3Cpath d='M11 11h10M11 16h10M13 21h6' stroke='%23f1f5f9' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='8' r='2.4' fill='%2338bdf8'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <!-- Iluminación ambiental y foco Pointer Spotlight -->
+    <div class="ambient-canvas" aria-hidden="true">
+        <div class="ambient-orb ambient-orb--cobalt"></div>
+        <div class="ambient-orb ambient-orb--cyan"></div>
+        <div class="ambient-orb ambient-orb--violet"></div>
+        <div class="ambient-beam"></div>
+        <div class="pointer-spotlight"></div>
+    </div>
+
+    <!-- A. Header / Navegación Liquid Glass -->
+    <header class="site-header" id="site-header">
+        <div class="header-glass">
+            <a href="#inicio" class="brand-link" aria-label="GRIMORIO GUI inicio">
+                <span class="brand-glyph" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+                        <rect x="4" y="5" width="24" height="22" rx="5" stroke="currentColor" stroke-width="1.6"/>
+                        <path d="M11 11h10M11 16h10M13 21h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                        <circle cx="24" cy="8" r="2.2" fill="#38bdf8"/>
+                    </svg>
+                </span>
+                <span class="brand-text-group">
+                    <span class="brand-name">GRIMORIO GUI</span>
+                    <span class="brand-sub">NENGEBIT:TELECOM</span>
+                </span>
+            </a>
+
+            <nav class="desktop-nav" aria-label="Navegación principal">
+                <a href="#inicio" class="nav-pill">Inicio</a>
+                <a href="#historia" class="nav-pill">Historia</a>
+                <a href="#canales" class="nav-pill">Canales</a>
+                <a href="#auditoria" class="nav-pill">Auditoría</a>
+                <a href="#perfil" class="nav-pill">Perfil</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="#auditoria" class="btn-glass btn-glass--primary header-cta">Abrir Consola</a>
+                <button
+                    type="button"
+                    id="mobile-nav-toggle"
+                    class="mobile-toggle"
+                    aria-expanded="false"
+                    aria-controls="mobile-drawer"
+                    aria-label="Abrir menú de navegación"
+                >
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+
+        <nav id="mobile-drawer" class="mobile-drawer" aria-label="Menú móvil" hidden>
+            <a href="#inicio" class="drawer-link">I · Inicio</a>
+            <a href="#historia" class="drawer-link">II · Historia y Misión</a>
+            <a href="#canales" class="drawer-link">III · Canales del Grimorio</a>
+            <a href="#auditoria" class="drawer-link">IV · Panel de Auditoría</a>
+            <a href="#perfil" class="drawer-link">V · Perfil y Avatar</a>
+        </nav>
+    </header>
+
+    <main id="contenido-principal">
+        <!-- B. Hero Principal -->
+        <section id="inicio" class="hero-section">
+            <div class="container hero-grid">
+                <div class="hero-copy reveal-on-scroll">
+                    <span class="eyebrow">CAPÍTULO I · ARQUITECTURA LIQUID GLASS</span>
+                    <h1 class="hero-title">
+                        Domina la complejidad de red con <span class="text-gradient">GRIMORIO GUI</span>
+                    </h1>
+                    <p class="hero-description">
+                        Un entorno conceptual diseñado para reunir automatización determinista,
+                        auditoría normativa y gestión multi-fabricante bajo una interfaz cristalina de precisión.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="https://grimorio-gui.vercel.app/" class="btn-glass btn-glass--primary btn-glass--lg btn-start" rel="noopener">
+                            Comencemos <span class="btn-start-arrow" aria-hidden="true">→</span>
+                        </a>
+                        <a href="#canales" class="btn-glass btn-glass--ghost">Explorar los 6 Canales</a>
+                        <a href="#auditoria" class="btn-glass btn-glass--ghost">Inspeccionar Consola Demo</a>
+                    </div>
+                    <div class="hero-telemetry">
+                        <span class="telemetry-chip"><span class="pulse-dot" aria-hidden="true"></span> Demostración interactiva local</span>
+                        <span class="telemetry-chip">Cero dependencias externas</span>
+                    </div>
+                </div>
+
+                <!-- Núcleo Digital / Grimorio Tecnológico central -->
+                <div class="hero-visual reveal-on-scroll" aria-hidden="true">
+                    <div class="grimoire-core glass-panel">
+                        <div class="corner-accent corner-accent--tl"></div>
+                        <div class="corner-accent corner-accent--tr"></div>
+                        <div class="corner-accent corner-accent--bl"></div>
+                        <div class="corner-accent corner-accent--br"></div>
+                        <svg class="core-svg" viewBox="0 0 320 320" fill="none">
+                            <defs>
+                                <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
+                                    <stop offset="55%" stop-color="#2563eb" stop-opacity="0.18"/>
+                                    <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+                                </radialGradient>
+                            </defs>
+                            <circle cx="160" cy="160" r="136" fill="url(#coreGlow)"/>
+                            <circle class="ring-outer" cx="160" cy="160" r="118" stroke="rgba(148,163,184,0.28)" stroke-width="1" stroke-dasharray="6 8"/>
+                            <circle class="ring-mid" cx="160" cy="160" r="88" stroke="rgba(56,189,248,0.45)" stroke-width="1.4" stroke-dasharray="28 12"/>
+                            <polygon points="160,54 252,107 252,213 160,266 68,213 68,107" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" fill="rgba(15,23,42,0.45)"/>
+                            <rect x="124" y="124" width="72" height="72" rx="14" stroke="#60a5fa" stroke-width="1.8" fill="rgba(37,99,235,0.16)"/>
+                            <path d="M144 146h32M144 160h32M144 174h20" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="160" cy="42" r="4" fill="#38bdf8"/>
+                            <circle cx="262" cy="160" r="4" fill="#818cf8"/>
+                            <circle cx="58" cy="160" r="4" fill="#38bdf8"/>
+                        </svg>
+                        <div class="core-caption">
+                            <span class="mono-label">NÚCLEO SIMBÓLICO · V1</span>
+                            <span class="core-status">CLI · AUDITORÍA · NORMATIVA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <a href="#historia" class="scroll-cue" aria-label="Desplazar hacia Historia y Misión">
+                <span>Desliza para abrir el grimorio</span>
+                <span class="scroll-arrow" aria-hidden="true">↓</span>
+            </a>
+        </section>
+
+        <!-- C. Historia y Misión -->
+        <section id="historia" class="section-block">
+            <div class="container">
+                <header class="section-header reveal-on-scroll">
+                    <div>
+                        <span class="eyebrow">CAPÍTULO II · ORIGEN Y PROPÓSITO</span>
+                        <h2 class="section-title">Historia y Misión</h2>
+                    </div>
+                    <p class="section-lead">Del conocimiento disperso entre consolas a un compendio claro y verificable.</p>
+                </header>
+
+                <div class="glass-panel editorial-grid reveal-on-scroll">
+                    <div class="editorial-col">
+                        <h3 class="panel-heading">Crónica conceptual</h3>
+                        <p class="editorial-paragraph">
+                            <span class="drop-cap" aria-hidden="true">G</span>RIMORIO GUI nace entre racks, bitácoras de mantenimiento
+                            y notas técnicas fragmentadas de <strong>NENGEBIT:TELECOM</strong>, con la convicción de que administrar
+                            infraestructura crítica no debería depender de recordar sintaxis frágiles bajo presión.
+                        </p>
+                        <ol class="timeline-list">
+                            <li class="timeline-item">
+                                <span class="timeline-node" aria-hidden="true"></span>
+                                <div>
+                                    <strong>El origen</strong>
+                                    <p>Sintaxis heterogéneas entre Cisco, Juniper, Huawei y MikroTik aumentaban el riesgo operativo.</p>
+                                </div>
+                            </li>
+                            <li class="timeline-item">
+                                <span class="timeline-node" aria-hidden="true"></span>
+                                <div>
+                                    <strong>La convergencia</strong>
+                                    <p>Separar intención técnica, capacidades reales y auditoría normativa en una sola arquitectura.</p>
+                                </div>
+                            </li>
+                            <li class="timeline-item">
+                                <span class="timeline-node" aria-hidden="true"></span>
+                                <div>
+                                    <strong>El Grimorio</strong>
+                                    <p>Una interfaz Liquid Glass diseñada para aportar claridad, trazabilidad y control sin ruido visual.</p>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="editorial-divider" aria-hidden="true"></div>
+
+                    <div class="editorial-col">
+                        <h3 class="panel-heading">Pilares de nuestra misión</h3>
+                        <ul class="mission-list">
+                            <li><strong>Simplificar la administración de redes:</strong> flujos guiados comprensibles desde la intención hasta la revisión.</li>
+                            <li><strong>Reducir errores humanos:</strong> validación explícita antes de proponer cambios en infraestructura.</li>
+                            <li><strong>Automatizar tareas repetitivas:</strong> plantillas y análisis reproducibles frente a configuraciones manuales.</li>
+                            <li><strong>Unificar herramientas y conocimiento técnico:</strong> un mismo lenguaje conceptual para múltiples fabricantes.</li>
+                            <li><strong>Facilitar auditorías y análisis:</strong> trazabilidad clara entre regla, evidencia y normativa aplicable.</li>
+                        </ul>
+
+                        <div class="pill-tags" aria-label="Enfoque técnico">
+                            <span class="tag-pill">Multi-Vendor</span>
+                            <span class="tag-pill">ISO/IEC 27001</span>
+                            <span class="tag-pill">ITU-T X.805</span>
+                            <span class="tag-pill">Auditoría Trazable</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- D. Canales del Grimorio -->
+        <section id="canales" class="section-block">
+            <div class="container">
+                <header class="section-header reveal-on-scroll">
+                    <div>
+                        <span class="eyebrow">CAPÍTULO III · ARQUITECTURA MODULAR</span>
+                        <h2 class="section-title">Canales del Grimorio</h2>
+                    </div>
+                    <p class="section-lead">Selecciona cualquier canal para inspeccionar su alcance conceptual y estado demostrativo.</p>
+                </header>
+
+                <div id="channels-grid" class="channels-grid reveal-on-scroll" role="list">
+                    <!-- Poblado dinámicamente desde app.js -->
+                </div>
+
+                <aside id="channel-detail-panel" class="glass-panel channel-detail reveal-on-scroll" aria-live="polite">
+                    <!-- Detalle del canal seleccionado -->
+                </aside>
+            </div>
+        </section>
+
+        <!-- E. Panel de Auditoría -->
+        <section id="auditoria" class="section-block">
+            <div class="container">
+                <header class="section-header reveal-on-scroll">
+                    <div>
+                        <span class="eyebrow">CAPÍTULO IV · CONSOLA DE VERIFICACIÓN</span>
+                        <h2 class="section-title">Panel de Auditoría</h2>
+                    </div>
+                    <p class="section-lead">Simulación visual con datos demostrativos ficticios sobre estándares de seguridad de red.</p>
+                </header>
+
+                <div class="audit-kpis reveal-on-scroll" id="audit-kpi-strip">
+                    <!-- KPIs dinámicos -->
+                </div>
+
+                <div class="glass-panel terminal-shell reveal-on-scroll">
+                    <div class="terminal-bar">
+                        <div class="terminal-dots" aria-hidden="true">
+                            <span class="dot dot--red"></span>
+                            <span class="dot dot--amber"></span>
+                            <span class="dot dot--green"></span>
+                        </div>
+                        <code class="terminal-cmd">grimorio@auditor:~$ audit --demo-fixtures --standards iso,itu-t</code>
+                        <span class="demo-notice-badge">Datos demostrativos ficticios</span>
+                    </div>
+
+                    <div class="audit-controls">
+                        <div class="filter-group" role="group" aria-label="Filtrar por severidad">
+                            <span class="filter-label">Severidad</span>
+                            <div id="severity-pills" class="pill-switch-row"></div>
+                        </div>
+
+                        <div class="filter-group" role="group" aria-label="Filtrar por estado">
+                            <span class="filter-label">Estado</span>
+                            <div id="status-pills" class="pill-switch-row"></div>
+                        </div>
+
+                        <div class="search-field">
+                            <label for="audit-search-input" class="filter-label">Buscar regla o dispositivo</label>
+                            <input
+                                type="search"
+                                id="audit-search-input"
+                                class="glass-input"
+                                placeholder="Ej. Cisco, SSH, ISO-27001, X.805..."
+                            >
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="audit-table" aria-label="Resultados de auditoría demostrativa">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Regla</th>
+                                    <th scope="col">Fabricante (Ficticio)</th>
+                                    <th scope="col">Normativa</th>
+                                    <th scope="col">Severidad</th>
+                                    <th scope="col">Estado</th>
+                                    <th scope="col">Hallazgo observado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="audit-table-body"></tbody>
+                        </table>
+                    </div>
+                    <p id="audit-empty-state" class="empty-message" hidden>Ningún hallazgo demostrativo coincide con los filtros seleccionados.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- F. Perfil / Avatar -->
+        <section id="perfil" class="section-block">
+            <div class="container">
+                <header class="section-header reveal-on-scroll">
+                    <div>
+                        <span class="eyebrow">CAPÍTULO V · IDENTIDAD DE OPERADOR</span>
+                        <h2 class="section-title">Perfil y Avatar</h2>
+                    </div>
+                    <p class="section-lead">Personalización visual demostrativa ejecutada exclusivamente en tu navegador.</p>
+                </header>
+
+                <div class="profile-grid reveal-on-scroll">
+                    <!-- Vista previa Avatar -->
+                    <div class="glass-panel avatar-studio">
+                        <div class="studio-head">
+                            <h3 class="panel-heading">Vista previa de Avatar</h3>
+                            <button type="button" id="randomize-avatar-btn" class="btn-glass btn-glass--ghost btn-sm">Aleatorio</button>
+                        </div>
+
+                        <div class="avatar-preview-frame">
+                            <div id="avatar-svg-host" class="avatar-svg-host" aria-label="Vista previa visual del avatar"></div>
+                            <div class="avatar-badge-info">
+                                <strong id="preview-operator-name">Operador Grimorio</strong>
+                                <span id="preview-operator-meta">Arquitecto · NENGEBIT:TELECOM</span>
+                            </div>
+                        </div>
+
+                        <div class="avatar-controls">
+                            <div class="control-block">
+                                <span class="filter-label">Arquetipo</span>
+                                <div id="avatar-style-buttons" class="pill-switch-row"></div>
+                            </div>
+                            <div class="control-block">
+                                <span class="filter-label">Acento cristalino</span>
+                                <div id="avatar-color-buttons" class="swatch-row"></div>
+                            </div>
+                            <div class="control-block">
+                                <span class="filter-label">Accesorio técnico</span>
+                                <div id="avatar-accessory-buttons" class="pill-switch-row"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulario Demostrativo -->
+                    <form id="profile-demo-form" class="glass-panel profile-form" novalidate>
+                        <div class="form-head">
+                            <h3 class="panel-heading">Credencial local demostrativa</h3>
+                            <span class="demo-notice-badge">Sin autenticación ni envío externo</span>
+                        </div>
+
+                        <div class="form-grid-two">
+                            <div class="input-group">
+                                <label for="operator-alias" class="filter-label">Nombre o alias</label>
+                                <input id="operator-alias" name="alias" type="text" class="glass-input" placeholder="Ej. Kael-NOC" maxlength="40" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="operator-email" class="filter-label">Correo de referencia</label>
+                                <input id="operator-email" name="email" type="email" class="glass-input" placeholder="operador@ejemplo.local" maxlength="80" required>
+                            </div>
+                        </div>
+
+                        <div class="form-grid-two">
+                            <div class="input-group">
+                                <label for="operator-org" class="filter-label">Laboratorio / Organización</label>
+                                <input id="operator-org" name="org" type="text" class="glass-input" placeholder="NENGEBIT:TELECOM Lab" maxlength="60" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="operator-role" class="filter-label">Rol técnico</label>
+                                <select id="operator-role" name="role" class="glass-input">
+                                    <option value="Arquitecto de Red">Arquitecto de Red</option>
+                                    <option value="Ingeniero de Seguridad">Ingeniero de Seguridad</option>
+                                    <option value="Especialista NOC">Especialista NOC</option>
+                                    <option value="Docente / Investigación">Docente / Investigación</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <fieldset class="vendor-fieldset">
+                            <legend class="filter-label">Entornos de interés</legend>
+                            <div class="checkbox-row">
+                                <label class="check-pill"><input type="checkbox" name="vendors" value="Cisco IOS" checked> <span>Cisco IOS</span></label>
+                                <label class="check-pill"><input type="checkbox" name="vendors" value="MikroTik RouterOS" checked> <span>MikroTik RouterOS</span></label>
+                                <label class="check-pill"><input type="checkbox" name="vendors" value="Juniper Junos"> <span>Juniper Junos</span></label>
+                                <label class="check-pill"><input type="checkbox" name="vendors" value="Huawei VRP"> <span>Huawei VRP</span></label>
+                            </div>
+                        </fieldset>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-glass btn-glass--primary">Generar vista de perfil local</button>
+                            <button type="reset" id="profile-reset-btn" class="btn-glass btn-glass--ghost">Restablecer</button>
+                        </div>
+
+                        <div id="profile-feedback" class="form-feedback" aria-live="polite" hidden></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- G. Footer -->
+    <footer class="site-footer">
+        <div class="container footer-glass">
+            <div class="footer-brand">
+                <strong class="brand-name">GRIMORIO GUI</strong>
+                <p class="footer-note">Interfaz conceptual y demostrativa. Los datos mostrados en consola y canales son ficticios y locales.</p>
+            </div>
+            <nav class="footer-nav" aria-label="Navegación secundaria">
+                <a href="#inicio">Inicio</a>
+                <a href="#historia">Historia</a>
+                <a href="#canales">Canales</a>
+                <a href="#auditoria">Auditoría</a>
+                <a href="#perfil">Perfil</a>
+            </nav>
+            <div class="footer-credit">
+                <span>Diseñado y desarrollado por NENGEBIT:TELECOM</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./app.js" defer></script>
+</body>
+</html>
